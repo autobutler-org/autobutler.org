@@ -170,3 +170,5 @@ James
 This is part 5 of 8 in our series on how we build Quark with AI agents.
 
 ← Previous: [A widget library as a DSL](/blogs/widget-library-dsl)
+
+Next: [When the agent is wrong](/blogs/when-the-agent-is-wrong) →
