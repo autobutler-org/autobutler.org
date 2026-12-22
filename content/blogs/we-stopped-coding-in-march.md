@@ -65,13 +65,14 @@ that prepared me for what was to come.
 
 ## Why it wasn't a leap of faith
 
-The language I mentioned above was the first time I used AI to write any code. I know the exact file I was working on. I remember what I had it do. That moment is forever a core memory for me, as it
-was that day that I realized what was to come.
+The language I mentioned above was the first time I used AI to write any code. I know the exact file I was working on. I
+remember what I had it do. That moment is forever a core memory for me, as it was that day that I realized what was to
+come.
 
-It was early May 2022 and I had gotten into the Github Copilot closed beta. I used AI to help me generate
-the AST validation function by function. I wrote the types and the first example of a node's implementation. Within an hour, I realized
-that if I gave AI a pattern to repeat and reference, and some kind of "marker", I could get it to do exactly what I
-wanted it to.
+It was early May 2022 and I had gotten into the Github Copilot closed beta. I used AI to help me generate the AST
+validation function by function. I wrote the types and the first example of a node's implementation. Within an hour, I
+realized that if I gave AI a pattern to repeat and reference, and some kind of "marker", I could get it to do exactly
+what I wanted it to.
 
 If I gave AI something like this as a marker:
 
