@@ -134,3 +134,19 @@ test("og:title, og:url and the 1200x630 og:image are set site-wide", () => {
     /ogUrl: \(\) => `https:\/\/autobutler\.org\$\{/,
   );
 });
+
+test("remote access is only ever described as coming soon", () => {
+  assert.doesNotMatch(about, /You can reach it from outside/);
+  for (const html of [about, template("pages/index.vue")]) {
+    assert.match(
+      html,
+      /Reaching\s+it\s+from\s+outside\s+the\s+house\s+is\s+coming\s+soon/,
+    );
+  }
+});
+
+test("the homepage lists chat as shipped", () => {
+  const home = template("pages/index.vue");
+  assert.match(home, /encrypted\s+household\s+chat/);
+  assert.doesNotMatch(home, /chat[^.]*in\s+review/i);
+});

@@ -233,9 +233,8 @@ useSeoMeta({
       <p>No. You buy the hardware once. We have not published a price yet.</p>
       <h3>Where does my data live?</h3>
       <p>
-        On a drive you own, in your home. You can reach it from outside the
-        house over a private network only your household is on, and if you want
-        it off the internet you unplug it.
+        On a drive you own, in your home. Reaching it from outside the house is
+        coming soon. If you want it off the internet, you unplug it.
       </p>
       <h3>Is the software open source?</h3>
       <p>
