@@ -43,7 +43,8 @@ test("robots.txt allows every crawler and names the sitemap", options, () => {
 test("llms.txt lists every post and its site links resolve", options, () => {
   const llms = read("llms.txt");
   assert.match(llms, /^# AutoButler\n\n> AutoButler is /);
-  assert.match(llms, /remote access coming soon/);
+  assert.match(llms, /Remote access is live/);
+  assert.doesNotMatch(llms, /remote access coming soon/i);
   for (const slug of slugs) {
     assert.ok(llms.includes(`(https://autobutler.org/blogs/${slug})`), slug);
   }

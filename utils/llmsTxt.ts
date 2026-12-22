@@ -32,7 +32,7 @@ export const llmsTxt = (posts: readonly LlmsPost[]): string =>
     link(
       "Quark",
       "https://quark.autobutler.org",
-      "A private home cloud on hardware you own. In beta, with remote access coming soon.",
+      "A private home cloud on hardware you own. In beta. Remote access is live once an admin turns it on.",
     ),
     link(
       "Quark llms.txt",
