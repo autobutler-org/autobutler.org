@@ -125,73 +125,55 @@
     </section>
 
     <section class="cta-section">
-      <ClientOnly>
-        <div id="mc_embed_shell" class="card reveal">
-          <div id="mc_embed_signup">
-            <form
-              id="mc-embedded-subscribe-form"
-              action="https://autobutler.us5.list-manage.com/subscribe/post?u=83e0cf2d6edd852308ba6671f&amp;id=a3382ba074&amp;f_id=00a0c2e1f0"
-              method="post"
-              name="mc-embedded-subscribe-form"
-              class="validate"
-              target="_blank"
-            >
-              <div id="mc_embed_signup_scroll">
-                <h2>Want updates?</h2>
-                <p class="mc-powered-by">Powered by Mailchimp</p>
-                <div class="mc-field-group">
-                  <label for="mce-EMAIL">Email Address</label
-                  ><input
-                    id="mce-EMAIL"
-                    type="email"
-                    name="EMAIL"
-                    class="required email"
-                    required="true"
-                    value=""
-                  />
-                </div>
-                <div id="mce-responses" class="clear">
-                  <div
-                    id="mce-error-response"
-                    class="response"
-                    style="display: none"
-                  ></div>
-                  <div
-                    id="mce-success-response"
-                    class="response"
-                    style="display: none"
-                  ></div>
-                </div>
-                <!-- Anti-bot honeypot: real subscribers never see or fill this in. -->
-                <div class="honeypot" aria-hidden="true">
-                  <input
-                    type="text"
-                    name="b_83e0cf2d6edd852308ba6671f_a3382ba074"
-                    tabindex="-1"
-                    value=""
-                  />
-                </div>
-                <div class="clear">
-                  <input
-                    id="mc-embedded-subscribe"
-                    type="submit"
-                    name="subscribe"
-                    class="button btn btn-primary"
-                    value="Subscribe"
-                  />
-                </div>
+      <div id="mc_embed_shell" class="card reveal">
+        <div id="mc_embed_signup">
+          <form
+            id="mc-embedded-subscribe-form"
+            action="https://autobutler.us5.list-manage.com/subscribe/post?u=83e0cf2d6edd852308ba6671f&amp;id=a3382ba074&amp;f_id=00a0c2e1f0"
+            method="post"
+            name="mc-embedded-subscribe-form"
+            target="_blank"
+          >
+            <div id="mc_embed_signup_scroll">
+              <h2>Want updates?</h2>
+              <p class="mc-powered-by">Powered by Mailchimp</p>
+              <div class="mc-field-group">
+                <label for="mce-EMAIL">Email Address</label
+                ><input
+                  id="mce-EMAIL"
+                  type="email"
+                  name="EMAIL"
+                  autocomplete="email"
+                  required
+                />
               </div>
-            </form>
-          </div>
+              <!-- Anti-bot honeypot: real subscribers never see or fill this in. -->
+              <div class="honeypot" aria-hidden="true">
+                <input
+                  type="text"
+                  name="b_83e0cf2d6edd852308ba6671f_a3382ba074"
+                  tabindex="-1"
+                  value=""
+                />
+              </div>
+              <div class="clear">
+                <input
+                  id="mc-embedded-subscribe"
+                  type="submit"
+                  name="subscribe"
+                  class="button btn btn-primary"
+                  value="Subscribe"
+                />
+              </div>
+            </div>
+          </form>
         </div>
-      </ClientOnly>
+      </div>
     </section>
   </main>
 </template>
 
 <script setup lang="ts">
-import { onMounted } from "vue";
-
 // SEO meta
 useSeoMeta({
   title: "AutoButler | Data Autonomy for Everyone",
@@ -209,7 +191,7 @@ useSeoMeta({
 });
 
 // Organization structured data for search engines. The Mailchimp form is
-// styled below on the site tokens, so Mailchimp's own stylesheet is not loaded.
+// a plain HTML form styled below, so nothing loads from Mailchimp until submit.
 useHead({
   script: [
     {
@@ -224,54 +206,6 @@ useHead({
       }),
     },
   ],
-});
-
-// Initialize Mailchimp validation and custom functionality
-onMounted(() => {
-  // Load the Mailchimp validation script
-  const script = document.createElement("script");
-  script.src = "//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js";
-  script.type = "text/javascript";
-  script.onload = () => {
-    /* eslint-disable @typescript-eslint/no-explicit-any */
-    // Initialize Mailchimp validation
-    if (typeof window !== "undefined" && (window as any).jQuery) {
-      (function (_$: any) {
-        (window as any).fnames = [];
-        (window as any).ftypes = [];
-        (window as any).fnames[0] = "EMAIL";
-        (window as any).ftypes[0] = "email";
-        (window as any).fnames[1] = "FNAME";
-        (window as any).ftypes[1] = "text";
-        (window as any).fnames[2] = "LNAME";
-        (window as any).ftypes[2] = "text";
-        (window as any).fnames[6] = "COMPANY";
-        (window as any).ftypes[6] = "text";
-        (window as any).fnames[3] = "OTHER";
-        (window as any).ftypes[3] = "text";
-      })((window as any).jQuery);
-      (window as any).$mcj = (window as any).jQuery.noConflict(true);
-    }
-
-    // SMS Phone Multi-Country Functionality
-    if (!(window as any).MC) {
-      (window as any).MC = {};
-    }
-    (window as any).MC.smsPhoneData = {
-      defaultCountryCode: "US",
-      programs: [],
-      smsProgramDataCountryNames: [],
-    };
-
-    // Initialize SMS phone dropdowns if they exist
-    const smsPhoneFields = document.querySelectorAll('[id^="country-select-"]');
-    smsPhoneFields.forEach(function (dropdown: any) {
-      const _fieldName = dropdown?.id.replace("country-select-", "");
-      // initializeSmsPhoneDropdown would go here if SMS fields are used
-    });
-    /* eslint-enable @typescript-eslint/no-explicit-any */
-  };
-  document.head.appendChild(script);
 });
 </script>
 
@@ -507,30 +441,6 @@ dd {
 
 #mc_embed_signup .clear {
   margin-top: 1rem;
-}
-
-#mc_embed_signup .response {
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius-md);
-  font-size: var(--text-small);
-}
-
-#mc_embed_signup #mce-error-response,
-#mc_embed_signup :deep(.mce_inline_error) {
-  background: var(--pastel-red);
-  color: var(--pastel-red-ink);
-}
-
-#mc_embed_signup :deep(.mce_inline_error) {
-  margin-top: 0.5rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-sm);
-  font-size: var(--text-small);
-}
-
-#mc_embed_signup #mce-success-response {
-  background: var(--pastel-green);
-  color: var(--pastel-green-ink);
 }
 
 @media (min-width: 960px) {

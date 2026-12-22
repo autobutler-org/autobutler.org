@@ -55,8 +55,7 @@ Something was digging in the back of my head though. I was getting a lot done an
 me I wasn't the one controlling it. It was just a feeling that something had been taken from me. Everyone who has known
 me for long enough knew me as an obsessive programmer. I would make
 [new programming languages](https://github.com/exokomodo/daybreak), learn a new language by implementing a game engine
-by hand ([Nim](https://github.com/exokomodo/komodo-nim), [F#](https://github.com/exokomodo/openwomb),
-[Scala](https://github.com/exokomodo/komodo-gdx)), a
+by hand (Nim, [F#](https://github.com/exokomodo/openwomb), Scala), a
 [custom backend website renderer](https://github.com/jamesaorson/ursinia) written in Scheme, and many other things not
 necessary to mention here.
 
