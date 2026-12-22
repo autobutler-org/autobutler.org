@@ -1,56 +1,24 @@
 <script setup lang="ts">
+import {
+  BROWSER_OPTIONS,
+  bugReportUrl,
+  COMPONENT_OPTIONS,
+} from "~/utils/bugReport";
+
 const formData = ref({
   title: "",
   component: [] as string[],
   whatHappened: "",
   browsers: [] as string[],
   url: "",
+  version: "",
   logs: "",
 });
 
-const componentOptions = [
-  "N/A",
-  "Calendar",
-  "Photos",
-  "Docs",
-  "Books",
-  "Cirrus (Drive)",
-  "General UI",
-  "Backend",
-];
-
-const browserOptions = [
-  "Firefox",
-  "Chrome",
-  "Safari",
-  "Microsoft Edge",
-  "Other",
-];
-
 const submitToGitHub = () => {
-  // Build the GitHub issue URL with query parameters
-  const baseUrl = "https://github.com/autobutler-org/quark/issues/new";
-  const params = new URLSearchParams();
-
-  params.append("template", "bug.yaml");
-  params.append("title", `[Bug] ${formData.value.title}`);
-
-  if (formData.value.whatHappened) {
-    params.append("what-happened", formData.value.whatHappened);
-  }
-
-  if (formData.value.url) {
-    params.append("url", formData.value.url);
-  }
-
-  if (formData.value.logs) {
-    params.append("logs", formData.value.logs);
-  }
-
-  // Open GitHub in a new tab with pre-filled data
-  const issueUrl = `${baseUrl}?${params.toString()}`;
-  window.open(issueUrl, "_blank");
+  window.open(bugReportUrl(formData.value), "_blank");
 };
+
 useSeoMeta({
   title: "Support — AutoButler",
   description:
@@ -152,7 +120,7 @@ useSeoMeta({
         <label for="component">Component(s) Affected</label>
         <div class="checkbox-group">
           <label
-            v-for="option in componentOptions"
+            v-for="option in COMPONENT_OPTIONS"
             :key="option"
             class="checkbox-label"
           >
@@ -181,7 +149,7 @@ useSeoMeta({
         <label for="browsers">Browser(s)</label>
         <div class="checkbox-group">
           <label
-            v-for="browser in browserOptions"
+            v-for="browser in BROWSER_OPTIONS"
             :key="browser"
             class="checkbox-label"
           >
@@ -202,6 +170,17 @@ useSeoMeta({
           v-model="formData.url"
           type="text"
           placeholder="https://example.com or local URL"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="version">Quark Version *</label>
+        <input
+          id="version"
+          v-model="formData.version"
+          type="text"
+          placeholder="Find it in Settings → About, e.g. 0.56.2"
+          required
         />
       </div>
 
