@@ -134,3 +134,48 @@ test("og:title, og:url and the 1200x630 og:image are set site-wide", () => {
     /ogUrl: \(\) => `https:\/\/autobutler\.org\$\{/,
   );
 });
+
+test("remote access is described as live and never overclaimed", () => {
+  for (const html of [about, template("pages/index.vue")]) {
+    assert.match(html, /Remote\s+access\s+is\s+live/);
+    assert.doesNotMatch(html, /coming\s+soon/i);
+    assert.doesNotMatch(html, /from\s+anywhere/i);
+  }
+});
+
+test("the homepage lists chat as shipped", () => {
+  const home = template("pages/index.vue");
+  assert.match(home, /encrypted\s+household\s+chat/);
+  assert.doesNotMatch(home, /chat[^.]*in\s+review/i);
+});
+
+test("the definition sits under the homepage h1 and in the meta description", () => {
+  const home = read("pages/index.vue");
+  assert.match(home, /<\/h1>\s*<p class="subhead">\s*{{ COMPANY_DEFINITION }}/);
+  assert.match(home, /\bdescription: COMPANY_DEFINITION/);
+  assert.match(read("nuxt.config.ts"), /content: COMPANY_DEFINITION/);
+});
+
+test("/ and /enterprise open with a question answered in 100 words", () => {
+  for (const page of ["pages/index.vue", "pages/enterprise.vue"]) {
+    const html = template(page);
+    assert.match(headings(html, 2)[0], /\?$/);
+    const answer = html.split("</h2>")[1].match(/<p>([\s\S]*?)<\/p>/)[1];
+    const words = answer
+      .replace(/<[^>]+>/g, " ")
+      .trim()
+      .split(/\s+/);
+    assert.ok(words.length <= 100, `${page}: ${words.length} words`);
+    assert.match(answer, /href="https:\/\/quark\.autobutler\.org"/);
+  }
+});
+
+test("every beta claim carries its as-of month", () => {
+  for (const page of ["index", "about", "enterprise"]) {
+    const text = template(`pages/${page}.vue`).replace(/\s+/g, " ");
+    const claims = text.match(/Quark is in beta/g) ?? [];
+    const stamped = text.match(/As of {{ FACTS_AS_OF }}, Quark is in beta/g);
+    assert.ok(claims.length > 0, page);
+    assert.equal(stamped?.length, claims.length, page);
+  }
+});

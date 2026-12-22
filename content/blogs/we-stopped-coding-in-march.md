@@ -53,10 +53,8 @@ If you take a look at our repo's commit history, you can see how it fundamentall
 
 Something was digging in the back of my head though. I was getting a lot done and reading lots of code, but it bothered
 me I wasn't the one controlling it. It was just a feeling that something had been taken from me. Everyone who has known
-me for long enough knew me as an obsessive programmer. I would make
-[new programming languages](https://github.com/exokomodo/daybreak), learn a new language by implementing a game engine
-by hand ([Nim](https://github.com/exokomodo/komodo-nim), [F#](https://github.com/exokomodo/openwomb),
-[Scala](https://github.com/exokomodo/komodo-gdx)), a
+me for long enough knew me as an obsessive programmer. I would make new programming languages, learn a new language by
+implementing a game engine by hand (Nim, F#, Scala), a
 [custom backend website renderer](https://github.com/jamesaorson/ursinia) written in Scheme, and many other things not
 necessary to mention here.
 
@@ -67,15 +65,14 @@ that prepared me for what was to come.
 
 ## Why it wasn't a leap of faith
 
-The [language I mentioned above](https://github.com/exokomodo/daybreak) was the first time I used AI to write any code.
-I know the exact file I was working on. I remember what I had it do. That moment is forever a core memory for me, as it
-was that day that I realized what was to come.
+The language I mentioned above was the first time I used AI to write any code. I know the exact file I was working on. I
+remember what I had it do. That moment is forever a core memory for me, as it was that day that I realized what was to
+come.
 
-It was early May 2022 and I had gotten into the Github Copilot closed beta. I used AI to help me generate
-[the AST validation](https://github.com/exokomodo/daybreak/blob/770a84098233827f028fd2e4a11882e478032d71/src/include/parser/ast.h)
-function by function. I wrote the types and the first example of a node's implementation. Within an hour, I realized
-that if I gave AI a pattern to repeat and reference, and some kind of "marker", I could get it to do exactly what I
-wanted it to.
+It was early May 2022 and I had gotten into the Github Copilot closed beta. I used AI to help me generate the AST
+validation function by function. I wrote the types and the first example of a node's implementation. Within an hour, I
+realized that if I gave AI a pattern to repeat and reference, and some kind of "marker", I could get it to do exactly
+what I wanted it to.
 
 If I gave AI something like this as a marker:
 

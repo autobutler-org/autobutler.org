@@ -16,6 +16,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          # sitemap.xml dates each page from its git history.
+          fetch-depth: 0
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
@@ -38,3 +41,6 @@ jobs:
       - name: Check bundle size budgets
         run: |
           node scripts/check-bundle-size.js
+      - name: Check landmarks, sitemap dates and links
+        run: |
+          node scripts/check-site.js

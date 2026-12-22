@@ -37,3 +37,28 @@ test("the privacy policy names Mailchimp and GoatCounter", () => {
   assert.match(policy, /Global\s+Privacy\s+Control/);
   assert.doesNotMatch(policy, /We may use a small number of cookies/);
 });
+
+test("the homepage loads no third-party scripts, styles or frames", () => {
+  const home = readFileSync(join(root, "pages/index.vue"), "utf8");
+  assert.doesNotMatch(home, /createElement\("script"\)|mc-validate|<iframe/);
+  assert.doesNotMatch(home, /stylesheet/);
+  assert.match(home, /type="email"[\s\S]*?\srequired\s/);
+});
+
+test("the sitemap covers every page", () => {
+  const sitemap = readFileSync(
+    join(root, "server/routes/sitemap.xml.ts"),
+    "utf8",
+  );
+  for (const entry of readdirSync(join(root, "pages"))) {
+    if (entry.endsWith(".vue"))
+      assert.ok(sitemap.includes(`"pages/${entry}"`), entry);
+  }
+});
+
+test("the founder photo carries no EXIF metadata such as its location", () => {
+  const photo = readFileSync(
+    join(root, "assets/images/brandon-james-atlanta.jpeg"),
+  );
+  assert.equal(photo.includes("Exif\0"), false);
+});

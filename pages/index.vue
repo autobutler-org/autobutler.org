@@ -6,7 +6,7 @@
         <div class="hero-copy">
           <h1>Data Autonomy For Everyone.</h1>
           <p class="subhead">
-            AutoButler is a company that makes products for humans.
+            {{ COMPANY_DEFINITION }}
           </p>
           <p class="hero-lede">
             AutoButler is Brandon and James, who want to change the world.
@@ -44,6 +44,42 @@
             <dd>Public, MIT-0</dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <section class="split">
+      <header class="split-aside">
+        <p class="eyebrow">Quark</p>
+        <h2>What Does AutoButler Make?</h2>
+      </header>
+      <div class="flagship reveal">
+        <p>
+          AutoButler makes
+          <a href="https://quark.autobutler.org">Quark</a>, a device that plugs
+          into your wifi router and turns your USB storage into cloud storage.
+          You buy it once, there is no subscription, and everything you store
+          stays on a drive in your own home.
+        </p>
+        <p>
+          Your photos, files, documents and spreadsheets live on a drive you
+          own, in a room you can walk into. Everyone in the house gets their own
+          account and their own private space, and there is a password vault and
+          encrypted household chat. Remote access is live once an admin turns it
+          on. A shared calendar is in review now.
+        </p>
+        <p>
+          As of {{ FACTS_AS_OF }}, Quark is in beta, with friends-and-family
+          access opening in early 2027. All of the code is public, so you can
+          <a href="https://github.com/autobutler-org/quark">read it yourself</a
+          >, and the
+          <a href="https://quark.autobutler.org/docs">documentation</a> is there
+          before you buy anything.
+        </p>
+        <div class="actions">
+          <a href="https://quark.autobutler.org" class="btn btn-secondary"
+            >quark.autobutler.org</a
+          >
+        </div>
       </div>
     </section>
 
@@ -89,178 +125,76 @@
       </ol>
     </section>
 
-    <section class="split">
-      <header class="split-aside">
-        <p class="eyebrow">Quark</p>
-        <h2>Our Flagship Product</h2>
-      </header>
-      <div class="flagship reveal">
-        <p>
-          Our flagship product is called
-          <a href="https://quark.autobutler.org">Quark</a>, which is a
-          wifi-router plug-in device that turns your USB storage into cloud
-          storage.
-        </p>
-        <p>
-          Your photos, files, documents and spreadsheets live on a drive you
-          own, in a room you can walk into. Everyone in the house gets their own
-          account and their own private space, and there is a password vault.
-          Reaching it from outside the house is coming soon. Encrypted household
-          chat and a shared calendar are in review now.
-        </p>
-        <p>
-          Quark is in beta, with friends-and-family access opening in early
-          2027. All of the code is public, so you can
-          <a href="https://github.com/autobutler-org/quark">read it yourself</a
-          >, and the
-          <a href="https://quark.autobutler.org/docs">documentation</a> is there
-          before you buy anything.
-        </p>
-        <div class="actions">
-          <a href="https://quark.autobutler.org" class="btn btn-secondary"
-            >quark.autobutler.org</a
+    <section class="cta-section">
+      <div id="mc_embed_shell" class="card reveal">
+        <div id="mc_embed_signup">
+          <form
+            id="mc-embedded-subscribe-form"
+            action="https://autobutler.us5.list-manage.com/subscribe/post?u=83e0cf2d6edd852308ba6671f&amp;id=a3382ba074&amp;f_id=00a0c2e1f0"
+            method="post"
+            name="mc-embedded-subscribe-form"
+            target="_blank"
           >
+            <div id="mc_embed_signup_scroll">
+              <h2>Want updates?</h2>
+              <p class="mc-powered-by">Powered by Mailchimp</p>
+              <div class="mc-field-group">
+                <label for="mce-EMAIL">Email Address</label
+                ><input
+                  id="mce-EMAIL"
+                  type="email"
+                  name="EMAIL"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+              <!-- Anti-bot honeypot: real subscribers never see or fill this in. -->
+              <div class="honeypot" aria-hidden="true">
+                <input
+                  type="text"
+                  name="b_83e0cf2d6edd852308ba6671f_a3382ba074"
+                  tabindex="-1"
+                  value=""
+                />
+              </div>
+              <div class="clear">
+                <input
+                  id="mc-embedded-subscribe"
+                  type="submit"
+                  name="subscribe"
+                  class="button btn btn-primary"
+                  value="Subscribe"
+                />
+              </div>
+            </div>
+          </form>
         </div>
       </div>
-    </section>
-
-    <section class="cta-section">
-      <ClientOnly>
-        <div id="mc_embed_shell" class="card reveal">
-          <div id="mc_embed_signup">
-            <form
-              id="mc-embedded-subscribe-form"
-              action="https://autobutler.us5.list-manage.com/subscribe/post?u=83e0cf2d6edd852308ba6671f&amp;id=a3382ba074&amp;f_id=00a0c2e1f0"
-              method="post"
-              name="mc-embedded-subscribe-form"
-              class="validate"
-              target="_blank"
-            >
-              <div id="mc_embed_signup_scroll">
-                <h2>Want updates?</h2>
-                <p class="mc-powered-by">Powered by Mailchimp</p>
-                <div class="mc-field-group">
-                  <label for="mce-EMAIL">Email Address</label
-                  ><input
-                    id="mce-EMAIL"
-                    type="email"
-                    name="EMAIL"
-                    class="required email"
-                    required="true"
-                    value=""
-                  />
-                </div>
-                <div id="mce-responses" class="clear">
-                  <div
-                    id="mce-error-response"
-                    class="response"
-                    style="display: none"
-                  ></div>
-                  <div
-                    id="mce-success-response"
-                    class="response"
-                    style="display: none"
-                  ></div>
-                </div>
-                <!-- Anti-bot honeypot: real subscribers never see or fill this in. -->
-                <div class="honeypot" aria-hidden="true">
-                  <input
-                    type="text"
-                    name="b_83e0cf2d6edd852308ba6671f_a3382ba074"
-                    tabindex="-1"
-                    value=""
-                  />
-                </div>
-                <div class="clear">
-                  <input
-                    id="mc-embedded-subscribe"
-                    type="submit"
-                    name="subscribe"
-                    class="button btn btn-primary"
-                    value="Subscribe"
-                  />
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-      </ClientOnly>
     </section>
   </main>
 </template>
 
 <script setup lang="ts">
-import { onMounted } from "vue";
+import { COMPANY_DEFINITION, FACTS_AS_OF } from "~/utils/company";
 import { jsonLdScript, organization, webSite } from "~/utils/structuredData";
 
 // SEO meta
 useSeoMeta({
   title: "AutoButler | Data Autonomy for Everyone",
-  description:
-    "AutoButler builds open-source tools for data autonomy, starting with Quark, a private home cloud for your router.",
+  description: COMPANY_DEFINITION,
   ogTitle: "AutoButler | Data Autonomy for Everyone",
-  ogDescription:
-    "AutoButler builds open-source tools for data autonomy, starting with Quark, a private home cloud for your router.",
+  ogDescription: COMPANY_DEFINITION,
   ogType: "website",
   ogUrl: "https://autobutler.org",
   twitterCard: "summary_large_image",
   twitterTitle: "AutoButler | Data Autonomy for Everyone",
-  twitterDescription:
-    "AutoButler builds open-source tools for data autonomy, starting with Quark, a private home cloud for your router.",
+  twitterDescription: COMPANY_DEFINITION,
 });
 
-// The Mailchimp form is styled below on the site tokens, so Mailchimp's own
-// stylesheet is not loaded.
+// The Mailchimp form is a plain HTML form styled below, so nothing loads from
+// Mailchimp until submit.
 useHead({
   script: [jsonLdScript(organization()), jsonLdScript(webSite())],
-});
-
-// Initialize Mailchimp validation and custom functionality
-onMounted(() => {
-  // Load the Mailchimp validation script
-  const script = document.createElement("script");
-  script.src = "//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js";
-  script.type = "text/javascript";
-  script.onload = () => {
-    /* eslint-disable @typescript-eslint/no-explicit-any */
-    // Initialize Mailchimp validation
-    if (typeof window !== "undefined" && (window as any).jQuery) {
-      (function (_$: any) {
-        (window as any).fnames = [];
-        (window as any).ftypes = [];
-        (window as any).fnames[0] = "EMAIL";
-        (window as any).ftypes[0] = "email";
-        (window as any).fnames[1] = "FNAME";
-        (window as any).ftypes[1] = "text";
-        (window as any).fnames[2] = "LNAME";
-        (window as any).ftypes[2] = "text";
-        (window as any).fnames[6] = "COMPANY";
-        (window as any).ftypes[6] = "text";
-        (window as any).fnames[3] = "OTHER";
-        (window as any).ftypes[3] = "text";
-      })((window as any).jQuery);
-      (window as any).$mcj = (window as any).jQuery.noConflict(true);
-    }
-
-    // SMS Phone Multi-Country Functionality
-    if (!(window as any).MC) {
-      (window as any).MC = {};
-    }
-    (window as any).MC.smsPhoneData = {
-      defaultCountryCode: "US",
-      programs: [],
-      smsProgramDataCountryNames: [],
-    };
-
-    // Initialize SMS phone dropdowns if they exist
-    const smsPhoneFields = document.querySelectorAll('[id^="country-select-"]');
-    smsPhoneFields.forEach(function (dropdown: any) {
-      const _fieldName = dropdown?.id.replace("country-select-", "");
-      // initializeSmsPhoneDropdown would go here if SMS fields are used
-    });
-    /* eslint-enable @typescript-eslint/no-explicit-any */
-  };
-  document.head.appendChild(script);
 });
 </script>
 
@@ -314,6 +248,7 @@ h1 {
 }
 
 .subhead {
+  max-width: var(--lede-width);
   margin: 2rem 0 0;
   font-size: var(--text-lede);
   font-weight: 500;
@@ -496,30 +431,6 @@ dd {
 
 #mc_embed_signup .clear {
   margin-top: 1rem;
-}
-
-#mc_embed_signup .response {
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius-md);
-  font-size: var(--text-small);
-}
-
-#mc_embed_signup #mce-error-response,
-#mc_embed_signup :deep(.mce_inline_error) {
-  background: var(--pastel-red);
-  color: var(--pastel-red-ink);
-}
-
-#mc_embed_signup :deep(.mce_inline_error) {
-  margin-top: 0.5rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-sm);
-  font-size: var(--text-small);
-}
-
-#mc_embed_signup #mce-success-response {
-  background: var(--pastel-green);
-  color: var(--pastel-green-ink);
 }
 
 @media (min-width: 960px) {

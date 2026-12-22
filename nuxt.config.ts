@@ -1,3 +1,5 @@
+import { COMPANY_DEFINITION } from "./utils/company";
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
@@ -9,7 +11,7 @@ export default defineNuxtConfig({
    */
   css: [
     "@fontsource-variable/newsreader/opsz.css",
-    "@fontsource-variable/newsreader/opsz-italic.css",
+    "@fontsource-variable/newsreader/wght-italic.css",
     "@fontsource-variable/geist",
     "@fontsource-variable/geist-mono",
     "~/assets/css/main.css",
@@ -44,8 +46,7 @@ export default defineNuxtConfig({
       meta: [
         {
           name: "description",
-          content:
-            "AutoButler builds open-source tools for data autonomy, starting with Quark, a private home cloud for your router.",
+          content: COMPANY_DEFINITION,
         },
         { property: "og:site_name", content: "AutoButler" },
         { property: "og:title", content: "AutoButler" },

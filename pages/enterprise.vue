@@ -7,11 +7,14 @@
     </p>
 
     <section>
-      <h2>Why Quark for Your Organization?</h2>
+      <h2>What Can Quark Do for a Church or Small Business?</h2>
       <p>
-        Stop paying monthly subscriptions for cloud storage. Quark gives you
-        complete control over your data with a one-time purchase, ensuring
-        privacy and long-term cost savings.
+        <a href="https://quark.autobutler.org">Quark</a> gives your team shared
+        file and document storage on a drive you own, without a monthly
+        subscription. It is a device that plugs into your router, and each
+        person gets their own account and private space. You buy it once. As of
+        {{ FACTS_AS_OF }}, Quark is in beta, with friends-and-family access
+        opening in early 2027, so contact us before you plan around it.
       </p>
     </section>
 
@@ -82,6 +85,8 @@
 </template>
 
 <script setup lang="ts">
+import { FACTS_AS_OF } from "~/utils/company";
+
 useSeoMeta({
   title: "Enterprise — AutoButler",
   description:

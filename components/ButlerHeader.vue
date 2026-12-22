@@ -2,13 +2,7 @@
   <header class="masthead">
     <div class="bar">
       <NuxtLink to="/" class="wordmark">
-        <img
-          class="mark"
-          src="/android-chrome-192x192.png"
-          alt=""
-          width="192"
-          height="192"
-        />
+        <img class="mark" src="/logo-72.png" alt="" width="72" height="72" />
         <span class="wordmark-text">AutoButler</span>
       </NuxtLink>
       <nav id="site-nav" aria-label="Site" :class="{ open: menuOpen }">

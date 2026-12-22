@@ -9,6 +9,7 @@ export default defineContentConfig({
       type: "page",
       schema: z.object({
         date: z.string().optional(),
+        updated: z.string().optional(),
         author: z.string().optional(),
       }),
     }),

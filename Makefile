@@ -119,6 +119,14 @@ check/size: ## [js] Check bundle size against performance budgets (run after gen
 	$(JS_EXEC) run check:size
 	echo "[check/size] end"
 
+check/site: ## [js] Check landmarks, sitemap dates and links (run after generate)
+	echo "[check/site] begin"
+	if ! [[ -d ./node_modules ]]; then \
+		$(JS_EXEC) $(JS_INSTALL); \
+	fi
+	$(JS_EXEC) run check:site
+	echo "[check/site] end"
+
 .PHONY: business-cards business-cards-export
 business-cards: ## Build the founder business card SVGs into business-cards/build
 	$(JS_EXEC) business-cards/build.mjs
