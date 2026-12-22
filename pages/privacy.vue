@@ -68,15 +68,16 @@ useSeoMeta({
         </p>
         <p>
           The networking software that remote access is built on can send
-          diagnostic logs to its maker. That is off on Quark and in the phone
-          apps as of version 0.56.3 (<a
+          diagnostic logs to its maker. That is off in the phone apps as of
+          version 0.56.3 (<a
             href="https://github.com/autobutler-org/quark/issues/3786"
             target="_blank"
             rel="noopener noreferrer"
             >quark#3786</a
-          >). Earlier versions with remote access on may send some of these
-          logs, which can include device details and IP addresses, while they
-          connect, so update your Quark and phone apps.
+          >), and on Quark devices running version 0.71.1 or later. Earlier
+          versions with remote access on may send some of these logs, which can
+          include device details and IP addresses, while they connect, so update
+          your Quark and phone apps.
         </p>
       </div>
     </div>
