@@ -34,6 +34,7 @@ export default defineNuxtConfig({
         "/terms",
         "/waitlist",
         "/sitemap.xml",
+        "/llms.txt",
       ],
     },
   },
