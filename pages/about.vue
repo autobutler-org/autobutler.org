@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { jsonLdScript, organization } from "~/utils/structuredData";
+
 const description =
   "AutoButler is a bootstrapped hardware and software company that makes Quark, a home personal cloud on hardware you own, for households who want their photos and files kept at home.";
 
@@ -9,6 +11,8 @@ useSeoMeta({
   ogDescription: description,
   ogType: "website",
 });
+
+useHead({ script: [jsonLdScript(organization())] });
 </script>
 
 <template>

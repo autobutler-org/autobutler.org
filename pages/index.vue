@@ -191,6 +191,7 @@
 
 <script setup lang="ts">
 import { onMounted } from "vue";
+import { jsonLdScript, organization, webSite } from "~/utils/structuredData";
 
 // SEO meta
 useSeoMeta({
@@ -208,22 +209,10 @@ useSeoMeta({
     "AutoButler builds open-source tools for data autonomy, starting with Quark, a private home cloud for your router.",
 });
 
-// Organization structured data for search engines. The Mailchimp form is
-// styled below on the site tokens, so Mailchimp's own stylesheet is not loaded.
+// The Mailchimp form is styled below on the site tokens, so Mailchimp's own
+// stylesheet is not loaded.
 useHead({
-  script: [
-    {
-      type: "application/ld+json",
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        name: "AutoButler",
-        url: "https://autobutler.org",
-        logo: "https://autobutler.org/android-chrome-512x512.png",
-        sameAs: ["https://github.com/autobutler-org"],
-      }),
-    },
-  ],
+  script: [jsonLdScript(organization()), jsonLdScript(webSite())],
 });
 
 // Initialize Mailchimp validation and custom functionality
