@@ -11,7 +11,7 @@ export default defineNuxtConfig({
    */
   css: [
     "@fontsource-variable/newsreader/opsz.css",
-    "@fontsource-variable/newsreader/opsz-italic.css",
+    "@fontsource-variable/newsreader/wght-italic.css",
     "@fontsource-variable/geist",
     "@fontsource-variable/geist-mono",
     "~/assets/css/main.css",

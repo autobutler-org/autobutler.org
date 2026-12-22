@@ -121,6 +121,9 @@ useSeoMeta({
       <img
         src="/assets/images/brandon-james-atlanta.jpeg"
         alt="Brandon and James in Atlanta"
+        width="1024"
+        height="768"
+        loading="lazy"
         class="about-image"
       />
       <p>

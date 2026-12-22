@@ -55,3 +55,10 @@ test("the sitemap covers every page", () => {
       assert.ok(sitemap.includes(`"pages/${entry}"`), entry);
   }
 });
+
+test("the founder photo carries no EXIF metadata such as its location", () => {
+  const photo = readFileSync(
+    join(root, "assets/images/brandon-james-atlanta.jpeg"),
+  );
+  assert.equal(photo.includes("Exif\0"), false);
+});
