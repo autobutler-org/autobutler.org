@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { FACTS_AS_OF } from "~/utils/company";
+
 const description =
   "AutoButler is a bootstrapped hardware and software company that makes Quark, a home personal cloud on hardware you own, for households who want their photos and files kept at home.";
 
@@ -43,9 +45,9 @@ useSeoMeta({
       <p>
         <a href="https://errand.autobutler.org">Errand</a> is our self-hosted
         GitHub Actions runner stack on Kubernetes. A fresh runner starts for
-        each job and is removed when the job ends. Today it runs AutoButler's
-        own builds, for Quark and the projects around it. It is not open to
-        other teams yet.
+        each job and is removed when the job ends. As of {{ FACTS_AS_OF }}, it
+        runs AutoButler's own builds, for Quark and the projects around it. It
+        is not open to other teams yet.
       </p>
     </section>
 
@@ -90,7 +92,10 @@ useSeoMeta({
 
     <section>
       <h2>Who uses AutoButler</h2>
-      <p>Quark is in beta, so this is who we are building it for:</p>
+      <p>
+        As of {{ FACTS_AS_OF }}, Quark is in beta, so this is who we are
+        building it for:
+      </p>
       <ul>
         <li>
           Households who want photos and documents on a drive in the house
@@ -160,9 +165,10 @@ useSeoMeta({
           <a href="https://quark.autobutler.org">quark.autobutler.org</a>.
         </li>
         <li>
-          Quark is in beta. Friends-and-family access opens in early 2027, and
-          you can <NuxtLink to="/waitlist">join the waitlist</NuxtLink> to hear
-          when it is ready.
+          As of {{ FACTS_AS_OF }}, Quark is in beta. Friends-and-family access
+          opens in early 2027, and you can
+          <NuxtLink to="/waitlist">join the waitlist</NuxtLink> to hear when it
+          is ready.
         </li>
       </ul>
       <p>
@@ -192,7 +198,10 @@ useSeoMeta({
           <a href="https://errand.autobutler.org">Errand</a>
         </dd>
         <dt>Availability</dt>
-        <dd>Beta. Friends-and-family access opens in early 2027.</dd>
+        <dd>
+          Beta, as of {{ FACTS_AS_OF }}. Friends-and-family access opens in
+          early 2027.
+        </dd>
         <dt>Pricing</dt>
         <dd>Hardware purchased once. No subscription.</dd>
         <dt>Funding</dt>
@@ -230,7 +239,10 @@ useSeoMeta({
         cloud storage for your household. Your files stay on a drive you own.
       </p>
       <h3>Is there a subscription?</h3>
-      <p>No. You buy the hardware once. We have not published a price yet.</p>
+      <p>
+        No. You buy the hardware once. As of {{ FACTS_AS_OF }}, we have not
+        published a price.
+      </p>
       <h3>Where does my data live?</h3>
       <p>
         On a drive you own, in your home. Reaching it from outside the house is
@@ -246,7 +258,8 @@ useSeoMeta({
       </p>
       <h3>How do I get one?</h3>
       <p>
-        Quark is in beta, and friends-and-family access opens in early 2027.
+        As of {{ FACTS_AS_OF }}, Quark is in beta, and friends-and-family access
+        opens in early 2027.
         <NuxtLink to="/waitlist">Join the waitlist</NuxtLink> and we will tell
         you when it is ready.
       </p>

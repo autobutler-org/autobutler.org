@@ -33,3 +33,13 @@ test("the content schema exposes author and date to the post page", () => {
   assert.match(post, /page\.author/);
   assert.match(post, /page\.date/);
 });
+
+test("posts show published and updated dates as plain days", () => {
+  assert.match(read("content.config.ts"), /updated:\s*z\./);
+  const post = read("pages/blogs/[...slug].vue");
+  assert.match(post, />Published\s/);
+  assert.match(post, /v-if="page\.updated"\s*>Updated\s/);
+  for (const page of ["[...slug]", "index"]) {
+    assert.match(read(`pages/blogs/${page}.vue`), /timeZone: "UTC"/);
+  }
+});

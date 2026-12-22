@@ -82,6 +82,8 @@ const formatDate = (dateString?: string) => {
     year: "numeric",
     month: "long",
     day: "numeric",
+    // Post dates are plain days; local time would show the day before in the US.
+    timeZone: "UTC",
   });
 };
 </script>

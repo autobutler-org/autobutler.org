@@ -5,9 +5,16 @@
         <NuxtLink to="/blogs" class="back-link">← Back to Blog</NuxtLink>
 
         <div class="post-meta">
-          <time v-if="page.date" :datetime="page.date">
-            {{ formatDate(page.date) }}
-          </time>
+          <span v-if="page.date"
+            >Published
+            <time :datetime="page.date">{{ formatDate(page.date) }}</time></span
+          >
+          <span v-if="page.updated"
+            >Updated
+            <time :datetime="page.updated">{{
+              formatDate(page.updated)
+            }}</time></span
+          >
           <span v-if="page.author" class="author">by {{ page.author }}</span>
         </div>
 
@@ -49,6 +56,7 @@ import type { ContentCollectionItem } from "@nuxt/content";
 
 interface BlogPost extends ContentCollectionItem {
   date?: string;
+  updated?: string;
   author?: string;
 }
 
@@ -124,6 +132,8 @@ const formatDate = (dateString: string) => {
     year: "numeric",
     month: "long",
     day: "numeric",
+    // Post dates are plain days; local time would show the day before in the US.
+    timeZone: "UTC",
   });
 };
 </script>

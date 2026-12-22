@@ -6,7 +6,7 @@
         <div class="hero-copy">
           <h1>Data Autonomy For Everyone.</h1>
           <p class="subhead">
-            AutoButler is a company that makes products for humans.
+            {{ COMPANY_DEFINITION }}
           </p>
           <p class="hero-lede">
             AutoButler is Brandon and James, who want to change the world.
@@ -44,6 +44,42 @@
             <dd>Public, MIT-0</dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <section class="split">
+      <header class="split-aside">
+        <p class="eyebrow">Quark</p>
+        <h2>What Does AutoButler Make?</h2>
+      </header>
+      <div class="flagship reveal">
+        <p>
+          AutoButler makes
+          <a href="https://quark.autobutler.org">Quark</a>, a device that plugs
+          into your wifi router and turns your USB storage into cloud storage.
+          You buy it once, there is no subscription, and everything you store
+          stays on a drive in your own home.
+        </p>
+        <p>
+          Your photos, files, documents and spreadsheets live on a drive you
+          own, in a room you can walk into. Everyone in the house gets their own
+          account and their own private space, and there is a password vault and
+          encrypted household chat. Reaching it from outside the house is coming
+          soon. A shared calendar is in review now.
+        </p>
+        <p>
+          As of {{ FACTS_AS_OF }}, Quark is in beta, with friends-and-family
+          access opening in early 2027. All of the code is public, so you can
+          <a href="https://github.com/autobutler-org/quark">read it yourself</a
+          >, and the
+          <a href="https://quark.autobutler.org/docs">documentation</a> is there
+          before you buy anything.
+        </p>
+        <div class="actions">
+          <a href="https://quark.autobutler.org" class="btn btn-secondary"
+            >quark.autobutler.org</a
+          >
+        </div>
       </div>
     </section>
 
@@ -87,41 +123,6 @@
           bad systems.
         </li>
       </ol>
-    </section>
-
-    <section class="split">
-      <header class="split-aside">
-        <p class="eyebrow">Quark</p>
-        <h2>Our Flagship Product</h2>
-      </header>
-      <div class="flagship reveal">
-        <p>
-          Our flagship product is called
-          <a href="https://quark.autobutler.org">Quark</a>, which is a
-          wifi-router plug-in device that turns your USB storage into cloud
-          storage.
-        </p>
-        <p>
-          Your photos, files, documents and spreadsheets live on a drive you
-          own, in a room you can walk into. Everyone in the house gets their own
-          account and their own private space, and there is a password vault and
-          encrypted household chat. Reaching it from outside the house is coming
-          soon. A shared calendar is in review now.
-        </p>
-        <p>
-          Quark is in beta, with friends-and-family access opening in early
-          2027. All of the code is public, so you can
-          <a href="https://github.com/autobutler-org/quark">read it yourself</a
-          >, and the
-          <a href="https://quark.autobutler.org/docs">documentation</a> is there
-          before you buy anything.
-        </p>
-        <div class="actions">
-          <a href="https://quark.autobutler.org" class="btn btn-secondary"
-            >quark.autobutler.org</a
-          >
-        </div>
-      </div>
     </section>
 
     <section class="cta-section">
@@ -174,20 +175,19 @@
 </template>
 
 <script setup lang="ts">
+import { COMPANY_DEFINITION, FACTS_AS_OF } from "~/utils/company";
+
 // SEO meta
 useSeoMeta({
   title: "AutoButler | Data Autonomy for Everyone",
-  description:
-    "AutoButler builds open-source tools for data autonomy, starting with Quark, a private home cloud for your router.",
+  description: COMPANY_DEFINITION,
   ogTitle: "AutoButler | Data Autonomy for Everyone",
-  ogDescription:
-    "AutoButler builds open-source tools for data autonomy, starting with Quark, a private home cloud for your router.",
+  ogDescription: COMPANY_DEFINITION,
   ogType: "website",
   ogUrl: "https://autobutler.org",
   twitterCard: "summary_large_image",
   twitterTitle: "AutoButler | Data Autonomy for Everyone",
-  twitterDescription:
-    "AutoButler builds open-source tools for data autonomy, starting with Quark, a private home cloud for your router.",
+  twitterDescription: COMPANY_DEFINITION,
 });
 
 // Organization structured data for search engines. The Mailchimp form is
@@ -259,6 +259,7 @@ h1 {
 }
 
 .subhead {
+  max-width: var(--lede-width);
   margin: 2rem 0 0;
   font-size: var(--text-lede);
   font-weight: 500;
