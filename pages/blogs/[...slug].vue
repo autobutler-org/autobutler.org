@@ -53,6 +53,11 @@
 
 <script setup lang="ts">
 import type { ContentCollectionItem } from "@nuxt/content";
+import {
+  blogBreadcrumbs,
+  blogPosting,
+  jsonLdScript,
+} from "~/utils/structuredData";
 
 interface BlogPost extends ContentCollectionItem {
   date?: string;
@@ -121,6 +126,10 @@ if (page.value && !isError(page.value)) {
       ...(post.author
         ? [{ property: "article:author", content: post.author }]
         : []),
+    ],
+    script: [
+      jsonLdScript(blogPosting({ ...post, title, description })),
+      jsonLdScript(blogBreadcrumbs({ path: post.path, title })),
     ],
   });
 }

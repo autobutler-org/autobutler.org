@@ -135,13 +135,11 @@ test("og:title, og:url and the 1200x630 og:image are set site-wide", () => {
   );
 });
 
-test("remote access is only ever described as coming soon", () => {
-  assert.doesNotMatch(about, /You can reach it from outside/);
+test("remote access is described as live and never overclaimed", () => {
   for (const html of [about, template("pages/index.vue")]) {
-    assert.match(
-      html,
-      /Reaching\s+it\s+from\s+outside\s+the\s+house\s+is\s+coming\s+soon/,
-    );
+    assert.match(html, /Remote\s+access\s+is\s+live/);
+    assert.doesNotMatch(html, /coming\s+soon/i);
+    assert.doesNotMatch(html, /from\s+anywhere/i);
   }
 });
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { FACTS_AS_OF } from "~/utils/company";
+import { jsonLdScript, organization } from "~/utils/structuredData";
 
 const description =
   "AutoButler is a bootstrapped hardware and software company that makes Quark, a home personal cloud on hardware you own, for households who want their photos and files kept at home.";
@@ -11,6 +12,8 @@ useSeoMeta({
   ogDescription: description,
   ogType: "website",
 });
+
+useHead({ script: [jsonLdScript(organization())] });
 </script>
 
 <template>
@@ -35,7 +38,7 @@ useSeoMeta({
         product. It is a device that plugs into your wifi router and turns your
         USB storage into cloud storage. Everyone in the house gets their own
         account and their own private space, and there is a password vault.
-        Reaching it from outside the house is coming soon.
+        Remote access is live once an admin turns it on.
       </p>
       <p>
         The outcome is that your photos, files, documents and spreadsheets live
@@ -248,8 +251,9 @@ useSeoMeta({
       </p>
       <h3>Where does my data live?</h3>
       <p>
-        On a drive you own, in your home. Reaching it from outside the house is
-        coming soon. If you want it off the internet, you unplug it.
+        On a drive you own, in your home. Remote access is live: once an admin
+        turns it on, you can reach your Quark away from home. If you want it off
+        the internet, you unplug it.
       </p>
       <h3>Is the software open source?</h3>
       <p>

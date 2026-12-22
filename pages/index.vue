@@ -64,8 +64,8 @@
           Your photos, files, documents and spreadsheets live on a drive you
           own, in a room you can walk into. Everyone in the house gets their own
           account and their own private space, and there is a password vault and
-          encrypted household chat. Reaching it from outside the house is coming
-          soon. A shared calendar is in review now.
+          encrypted household chat. Remote access is live once an admin turns it
+          on. A shared calendar is in review now.
         </p>
         <p>
           As of {{ FACTS_AS_OF }}, Quark is in beta, with friends-and-family
@@ -176,6 +176,7 @@
 
 <script setup lang="ts">
 import { COMPANY_DEFINITION, FACTS_AS_OF } from "~/utils/company";
+import { jsonLdScript, organization, webSite } from "~/utils/structuredData";
 
 // SEO meta
 useSeoMeta({
@@ -190,22 +191,10 @@ useSeoMeta({
   twitterDescription: COMPANY_DEFINITION,
 });
 
-// Organization structured data for search engines. The Mailchimp form is
-// a plain HTML form styled below, so nothing loads from Mailchimp until submit.
+// The Mailchimp form is a plain HTML form styled below, so nothing loads from
+// Mailchimp until submit.
 useHead({
-  script: [
-    {
-      type: "application/ld+json",
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        name: "AutoButler",
-        url: "https://autobutler.org",
-        logo: "https://autobutler.org/android-chrome-512x512.png",
-        sameAs: ["https://github.com/autobutler-org"],
-      }),
-    },
-  ],
+  script: [jsonLdScript(organization()), jsonLdScript(webSite())],
 });
 </script>
 
