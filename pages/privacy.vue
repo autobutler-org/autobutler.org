@@ -245,7 +245,7 @@ useSeoMeta({
 }
 
 .emphasis {
-  font-family: var(--font-serif);
+  font-family: var(--font-serif-italic);
   font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
   font-style: italic;
   line-height: 1.3;

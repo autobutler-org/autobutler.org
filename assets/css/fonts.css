@@ -1,0 +1,80 @@
+/*
+ * Newsreader for headings and the wordmark, cut down from the variable font
+ * in @fontsource-variable/newsreader: display size 48, weights 400 to 500.
+ * That is 34 KB instead of 129 KB, and one file. To rebuild it (needs
+ * `pip install fonttools brotli`):
+ *
+ *   fonttools varLib.instancer newsreader-latin-opsz-normal.woff2 \
+ *     wght=400:500 opsz=48 -o display.ttf
+ *   pyftsubset display.ttf --unicodes='*' --flavor=woff2 \
+ *     --layout-features=kern,liga,calt,ccmp,locl,mark,mkmk \
+ *     --output-file=newsreader-latin-display.woff2
+ */
+@font-face {
+  font-family: "Newsreader Display";
+  src: url("~/assets/fonts/newsreader-latin-display.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+/*
+ * Fallbacks shown until the web fonts load. Each one scales a font the device
+ * already has so its text takes the same room as the web font, which keeps
+ * the page from shifting on the swap. size-adjust is the ratio of the two
+ * fonts' text widths; ascent and descent are the web font's own, divided by
+ * that ratio. Recompute them when a web font changes. unicode-range leaves
+ * symbols the web fonts lack, such as arrows, to the rest of the stack.
+ *
+ * Georgia and Arial cover macOS, iOS and Windows; Noto Serif and Roboto,
+ * Android. The Liberation fonts are Linux's exact-width copies of Times New
+ * Roman and Arial, and local() does not match them by the original name.
+ */
+@font-face {
+  font-family: "Newsreader Fallback Georgia";
+  src: local("Georgia");
+  size-adjust: 97.1%;
+  ascent-override: 75.7%;
+  descent-override: 27.29%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+2010-2027;
+}
+
+@font-face {
+  font-family: "Newsreader Fallback Times";
+  src: local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 106.3%;
+  ascent-override: 69.14%;
+  descent-override: 24.93%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+2010-2027;
+}
+
+@font-face {
+  font-family: "Newsreader Fallback Noto";
+  src: local("Noto Serif");
+  size-adjust: 89.79%;
+  ascent-override: 81.86%;
+  descent-override: 29.51%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+2010-2027;
+}
+
+@font-face {
+  font-family: "Geist Fallback Arial";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 104.6%;
+  ascent-override: 96.08%;
+  descent-override: 28.2%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+2010-2027;
+}
+
+@font-face {
+  font-family: "Geist Fallback Roboto";
+  src: local("Roboto");
+  size-adjust: 105.04%;
+  ascent-override: 95.68%;
+  descent-override: 28.08%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+2010-2027;
+}

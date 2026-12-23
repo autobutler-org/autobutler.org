@@ -34,8 +34,14 @@ const currentYear = useState("footer-year", () => new Date().getFullYear());
 </script>
 
 <style scoped>
+/*
+ * Skipped until it is near the viewport, so the italic font only its last
+ * line uses does not download during the first paint.
+ */
 .footer {
   border-top: 1px solid var(--color-border);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 34.5rem;
 }
 
 .inner {
@@ -101,8 +107,14 @@ a:hover {
 }
 
 .soli-deo-gloria {
-  font-family: var(--font-serif);
+  font-family: var(--font-serif-italic);
   font-size: var(--text-small);
   font-style: italic;
+}
+
+@media (min-width: 640px) {
+  .footer {
+    contain-intrinsic-height: auto 24.5rem;
+  }
 }
 </style>

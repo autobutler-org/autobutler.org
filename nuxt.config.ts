@@ -8,15 +8,18 @@ export default defineNuxtConfig({
   /*
    * Fonts are self-hosted, matching quark.autobutler.org: @fontsource packages
    * are bundled into the build, so no request ever leaves for a font CDN.
+   * app.vue preloads the two used above the fold.
    */
   css: [
-    "@fontsource-variable/newsreader/opsz.css",
     "@fontsource-variable/newsreader/wght-italic.css",
     "@fontsource-variable/geist",
     "@fontsource-variable/geist-mono",
+    "~/assets/css/fonts.css",
     "~/assets/css/main.css",
     "~/assets/css/content.css",
   ],
+  // Inline the global CSS too, so the first paint waits on the HTML alone.
+  features: { inlineStyles: true },
   nitro: {
     static: true,
     prerender: {

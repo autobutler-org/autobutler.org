@@ -13,9 +13,17 @@
   color-scheme: light dark;
 
   /* Type families (self-hosted via @fontsource, see nuxt.config.ts) */
-  --font-serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
+  --font-serif:
+    "Newsreader Display", "Newsreader Fallback Georgia",
+    "Newsreader Fallback Times", "Newsreader Fallback Noto", "Iowan Old Style",
+    Georgia, serif;
+  --font-serif-italic:
+    "Newsreader Variable", "Newsreader Fallback Georgia",
+    "Newsreader Fallback Times", "Newsreader Fallback Noto", "Iowan Old Style",
+    Georgia, serif;
   --font-sans:
-    "Geist Variable", "Helvetica Neue", Helvetica, system-ui, sans-serif;
+    "Geist Variable", "Geist Fallback Arial", "Geist Fallback Roboto",
+    "Helvetica Neue", Helvetica, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", "SF Mono", ui-monospace, monospace;
 
   /* Type scale */
