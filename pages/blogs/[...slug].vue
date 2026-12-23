@@ -72,22 +72,22 @@ interface ErrorPage {
 }
 
 const route = useRoute();
+// GitHub Pages redirects every post to a trailing slash. Without this the key
+// misses the prerendered payload and the browser downloads SQLite to refetch.
+const path = route.path.replace(/\/+$/, "");
 
-const { data: page, error } = await useAsyncData(
-  `blog-${route.path}`,
-  async () => {
-    try {
-      const result = await queryCollection("content").path(route.path).first();
-      return result as BlogPost;
-    } catch (err) {
-      return {
-        _error: true,
-        message: err instanceof Error ? err.message : String(err),
-        code: "CONTENT_NOT_FOUND",
-      } as ErrorPage;
-    }
-  },
-);
+const { data: page, error } = await useAsyncData(`blog-${path}`, async () => {
+  try {
+    const result = await queryCollection("content").path(path).first();
+    return result as BlogPost;
+  } catch (err) {
+    return {
+      _error: true,
+      message: err instanceof Error ? err.message : String(err),
+      code: "CONTENT_NOT_FOUND",
+    } as ErrorPage;
+  }
+});
 
 if (error && error.value) {
   console.error("Error loading blog post:", error.value);
@@ -101,7 +101,7 @@ if (page.value && !isError(page.value)) {
   const post = page.value as BlogPost;
   const title = post.title || "AutoButler Blog";
   const description = post.description || "Read more on the AutoButler blog.";
-  const url = `https://autobutler.org${route.path}`;
+  const url = `https://autobutler.org${path}`;
 
   useSeoMeta({
     title,

@@ -237,7 +237,7 @@ useHead({
 }
 
 h1 {
-  max-width: 11ch;
+  max-width: 6.5em;
   margin: 0;
   font-family: var(--font-serif);
   font-size: var(--text-display);
@@ -431,6 +431,12 @@ dd {
 
 #mc_embed_signup .clear {
   margin-top: 1rem;
+}
+
+@media (min-width: 640px) {
+  h1 {
+    max-width: 6.1em;
+  }
 }
 
 @media (min-width: 960px) {

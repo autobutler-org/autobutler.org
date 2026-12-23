@@ -78,3 +78,35 @@ test("every blog post outputs BlogPosting and BreadcrumbList", options, () => {
     assert.ok(nodeOfType(html, "BreadcrumbList"), slug);
   }
 });
+
+test("pages preload their fonts and wait on no stylesheet", options, () => {
+  const pages = [
+    "index.html",
+    "about/index.html",
+    `blogs/${slugs[0]}/index.html`,
+  ];
+  for (const page of pages) {
+    const links = read(page).match(/<link [^>]*>/g);
+    const fonts = links
+      .filter((link) => link.includes('rel="preload" as="font"'))
+      .map((link) => link.match(/href="([^"]*)"/)[1]);
+    assert.equal(fonts.length, 2, page);
+    assert.deepEqual(
+      fonts.filter((href) => !resolves(href)),
+      [],
+      page,
+    );
+    assert.deepEqual(
+      links.filter(
+        (link) =>
+          link.includes('rel="stylesheet"') && !link.includes("disabled"),
+      ),
+      [],
+      page,
+    );
+  }
+});
+
+test("the blog list payload leaves out the post bodies", options, () => {
+  assert.ok(read("blogs/_payload.json").length < 10_000);
+});

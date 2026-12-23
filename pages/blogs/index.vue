@@ -38,10 +38,10 @@
 <script setup lang="ts">
 import type { ContentCollectionItem } from "@nuxt/content";
 
-interface BlogPost extends ContentCollectionItem {
-  date?: string;
-  author?: string;
-}
+type BlogPost = Pick<
+  ContentCollectionItem,
+  "path" | "title" | "description" | "date" | "author"
+>;
 
 useSeoMeta({
   title: "Blog — AutoButler",
@@ -59,12 +59,14 @@ useSeoMeta({
 });
 
 const { data: articles } = await useAsyncData("blogs", async () => {
-  const allContent = await queryCollection("content").all();
+  const allContent = await queryCollection("content")
+    .select("path", "title", "description", "date", "author")
+    .all();
 
   const blogs = allContent.filter(
     (item: BlogPost) =>
       item.path?.startsWith("/blogs/") && item.path !== "/blogs",
-  ) as BlogPost[];
+  );
 
   blogs.sort((a: BlogPost, b: BlogPost) => {
     const dateA = new Date(a.date || 0).getTime();
